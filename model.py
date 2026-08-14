@@ -6,7 +6,8 @@ mode = False
 rect_water = pygame.Rect(1, 200, 800, 400)
 fih1 = fishes.constructor( 3, 3,FISH_BLUE)
 fih2 = fishes.constructor( -3, -3,FISH_PINK)
-fihs = [fih1, fih2]
+fih3 = fishes.constructor( 3, -3,FISH_PINK)
+fihs = [fih1, fih2,fih3]
 
 
 def mod():
