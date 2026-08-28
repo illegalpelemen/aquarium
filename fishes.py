@@ -11,12 +11,12 @@ fish1 = pygame.transform.scale(image_fish1, (image_fish1.get_width() / 2, image_
 image_fishs = {FISH_BLUE: fish1, FISH_PINK: fish2}
 
 
-def constructor(x,y,speed_x, speed_y, color):
+def constructor(x, y, speed_x, speed_y, color):
     angle = 0
     fih = {
-        'rect_fish': pygame.Rect(x + image_fishs[color].get_width()/ 2, y+ image_fishs[color].get_height() / 2, image_fishs[color].get_width(), image_fishs[color].get_height()),
-        'speed_x': 0,
-        'speed_y': 0,
+        'rect_fish': pygame.Rect(x, y, image_fishs[color].get_width(), image_fishs[color].get_height()),
+        'speed_x': speed_x,
+        'speed_y': speed_y,
         'angle': angle,
         'color': color,
         'fish_rotated': pygame.transform.rotate(image_fishs[color], angle)
@@ -47,12 +47,12 @@ def change(fih):
         fih['speed_y'] = random.randint(-speed, speed)
         fih['speed_x'] = speed
         fih['angle'] = math_utils.get_angle_by_point(fish_center, [fih['speed_x'], fih['speed_y']]) + 90
-    fih['angle'] += 0.5
+    fih['angle'] += 1
     if old_angle != fih['angle']:
-        fih['fish_rotated'] = pygame.transform.rotate(image_fishs[fih['color']], fih['angle'])
+        fih['fish_rotated'] =  pygame.transform.rotate(image_fishs[fih['color']],fih['angle'])
+        fih['rect_fish'] =  fih['fish_rotated'].get_rect(center = fih['rect_fish'].center)
+
     print(fih['angle'])
-
-
 def swim(f):
     f['rect_fish'].move_ip(f['speed_x'], f['speed_y'])
     change(f)
