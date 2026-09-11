@@ -47,10 +47,11 @@ def change(fih):
         fih['speed_y'] = random.randint(-speed, speed)
         fih['speed_x'] = speed
         fih['angle'] = math_utils.get_angle_by_point(fish_center, [fih['speed_x'], fih['speed_y']]) + 90
-    fih['angle'] += 1
     if old_angle != fih['angle']:
         fih['fish_rotated'] =  pygame.transform.rotate(image_fishs[fih['color']],fih['angle'])
-        fih['rect_fish'] =  fih['fish_rotated'].get_rect(center = fih['rect_fish'].center)
+        rect_rotate = fih['fish_rotated'].get_rect()
+        rect_rotate.center = fih['rect_fish'].center
+        fih['rect_fish'] =  rect_rotate
 
     print(fih['angle'])
 def swim(f):
